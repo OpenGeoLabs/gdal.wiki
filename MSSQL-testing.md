@@ -2,9 +2,11 @@
 
 1. Launch OSGeo4W installation
 2. Go to Advanced install
-3. Install "Commandline_Utilities -> gdal-dev" + "Libs -> zstd" + "Libs" -> "gdal-dev-mss"
-4. Launch OSGeo4W Shell
-5. Dev GDAL version (2.4.0) installed in C:\OSGeo4W64/apps/gdal-dev
+3. Install "Commandline_Utilities -> gdal-dev"
+4. Install "Libs -> zstd" + "gdal-dev-mss"
+5. Launch OSGeo4W Shell
+
+Note: Dev GDAL version (2.4.0) installed in C:\OSGeo4W64/apps/gdal-dev
 
 ```
 $ C:\OSGeo4W64/apps/gdal-dev\bin\ogrinfo --version --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
