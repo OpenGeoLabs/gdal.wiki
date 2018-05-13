@@ -54,3 +54,31 @@ OGRFeature(SOBR):1
   POINT (-780513.22 -1163996.28)
 ...
 ```
+
+# VFK2MSSQL Batch File
+
+```
+@echo off
+
+setlocal enabledelayedexpansion
+
+set connstr="MSSQL:database=kn1;trusted_connection=yes;server=geo103\kartografiesql"
+
+echo !time!
+
+set counter=0
+for %%f in (*.vfk) do (
+    echo %%f
+    if !counter! == 0 (
+       set flag=-overwrite -lco PRECISION=NO
+    ) else (
+       set flag=-append
+    )
+
+    C:\OSGeo4W64\apps\gdal-dev\bin\ogr2ogr -f MSSQLSpatial !flag! -oo FILE_FIELD=YES -oo SUPPRESS_GEOMETRY=YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins --config OGR_VFK_DB_OVERWRITE YES --config MSSQLSPATIAL_LIST_ALL_TABLES YES %connstr% %%f
+
+    echo !time!
+    
+    set /A counter=!counter!+1
+)
+```
