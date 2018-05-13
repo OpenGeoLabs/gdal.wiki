@@ -62,7 +62,7 @@ OGRFeature(SOBR):1
 
 setlocal enabledelayedexpansion
 
-set connstr="MSSQL:database=kn1;trusted_connection=yes;server=geo103\kartografiesql"
+set connstr="MSSQL:database=kn;trusted_connection=yes;server=..."
 
 echo !time!
 
