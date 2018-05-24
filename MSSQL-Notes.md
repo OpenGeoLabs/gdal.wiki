@@ -76,29 +76,10 @@ for %%f in (*.vfk) do (
     )
 
     REM VFK->MSSQL
-    C:\OSGeo4W64\apps\gdal-dev\bin\ogr2ogr -f MSSQLSpatial !flag! -oo FILE_FIELD=YES -oo SUPPRESS_GEOMETRY=YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins --config OGR_VFK_DB_OVERWRITE YES --config MSSQLSPATIAL_LIST_ALL_TABLES YES %connstr% %%f
+    C:\OSGeo4W64\apps\gdal-dev\bin\ogr2ogr -f MSSQLSpatial !flag! -oo FILE_FIELD=YES -oo SUPPRESS_GEOMETRY=YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins --config OGR_VFK_DB_OVERWRITE YES --config MSSQLSPATIAL_LIST_ALL_TABLES YES --config MSSQLSPATIAL_USE_GEOMETRY_COLUMNS NO %connstr% %%f
 
     echo !time!
     
     set /A counter=!counter!+1
 )
-```
-
-## Alternative approach
-
-Indirect, but currently faster.
-
-Replace
-
-```
-    REM VFK->MSSQL
-    C:\OSGeo4W64\apps\gdal-dev\bin\ogr2ogr -f MSSQLSpatial !flag! -oo FILE_FIELD=YES -oo SUPPRESS_GEOMETRY=YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins --config OGR_VFK_DB_OVERWRITE YES --config MSSQLSPATIAL_LIST_ALL_TABLES YES %connstr% %%f
-```
-
-with
-
-```
-    REM VFK->DB->MSSQL
-    C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo -oo FILE_FIELD=YES -oo SUPPRESS_GEOMETRY=YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins --config OGR_VFK_DB_OVERWRITE YES %%f 1>nul
-    C:\OSGeo4W64\apps\gdal-dev\bin\ogr2ogr -f MSSQLSpatial !flag! --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins --config MSSQLSPATIAL_LIST_ALL_TABLES YES %connstr% %%~nf.db
 ```
