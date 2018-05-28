@@ -9,7 +9,7 @@
 Note: Dev GDAL version (2.4.0) installed in C:\OSGeo4W64/apps/gdal-dev
 
 ```
-C:\OSGeo4W64/apps/gdal-dev\bin\ogrinfo --version --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
+C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo --version --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
 ```
 # Suppress geometry
 
