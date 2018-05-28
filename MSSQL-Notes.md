@@ -20,7 +20,7 @@ C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo --version --config GDAL_DRIVER_PATH C:\OS
 Example:
 
 ```
-C:\OSGeo4W64/apps/gdal-dev\bin\ogrinfo Export_vse.vfk -oo SUPPRESS_GEOMETRY=YES --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
+C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo Export_vse.vfk -oo SUPPRESS_GEOMETRY=YES --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
 1: PAR (None)
 2: BUD (None)
 ...
@@ -29,7 +29,7 @@ C:\OSGeo4W64/apps/gdal-dev\bin\ogrinfo Export_vse.vfk -oo SUPPRESS_GEOMETRY=YES 
 vs.
 
 ```
-C:\OSGeo4W64/apps/gdal-dev\bin\ogrinfo Export_vse.vfk --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
+C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo Export_vse.vfk --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
 1: PAR (Polygon)
 2: BUD (Polygon)
 ```
@@ -43,7 +43,7 @@ C:\OSGeo4W64/apps/gdal-dev\bin\ogrinfo Export_vse.vfk --config OGR_VFK_DB_OVERWR
 Example:
 
 ```
-C:\OSGeo4W64/apps/gdal-dev\bin\ogrinfo Export_vse.vfk -oo FILE_FIELD=YES --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins SOBR -fid 1
+C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo Export_vse.vfk -oo FILE_FIELD=YES --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins SOBR -fid 1
 ...
 KODCHB_KOD: Integer (2.0)
 VFK_FILENAME: String (255.0)
