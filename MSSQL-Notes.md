@@ -3,7 +3,7 @@
 1. Launch OSGeo4W installation
 2. Go to Advanced install
 3. Install "Commandline_Utilities" -> "gdal-dev"
-4. Install "Libs" -> "zstd" + "gdal-dev-mss" + "gdal-dev-python"
+4. Install "Libs" -> "zstd" + "gdal-dev-mss" 
 5. Launch OSGeo4W Shell
 
 Note: Dev GDAL version (2.4.0) installed in C:\OSGeo4W64\apps\gdal-dev
@@ -82,4 +82,107 @@ for %%f in (*.vfk) do (
     
     set /A counter=!counter!+1
 )
+```
+
+# Unittest
+
+Requirement: Install "Libs" -> "gdal-dev-python"
+
+Python script (test_import.py):
+
+```
+#!/usr/bin/env python
+
+import os
+import sys
+import argparse
+
+from osgeo import ogr
+
+def scan_vfk_file(filename, data):
+    read = False
+    with open(filename) as fd:
+        for line in fd:
+            if line.startswith('&B'):
+                read = True
+            if not read:
+                continue
+            if line.startswith('&B'):
+                name = line.split(';', 1)[0][2:].lower()
+                if name not in data:
+                    data[name] = 0
+            if line.startswith('&D'):
+                data[name] += 1
+            
+def scan_vfk_files(directory):
+    data = {}
+    for f in os.listdir(directory):
+        if os.path.splitext(f)[1].lower() != '.vfk':
+            continue
+        scan_vfk_file(f, data)
+    
+    return data
+
+def scan_db(connstr, data):
+    dsn = ogr.Open(connstr)
+    if not dsn:
+        sys.exit("Unable to connect DB: {}".format(connstr))
+    for idx in range(dsn.GetLayerCount()):
+        layer = dsn.GetLayer(idx)
+        name = layer.GetName().lower().split('.', 1)[1]
+        if name not in data:
+            print("{} not found in VFK files".format(name))
+            continue
+        if data[name] != layer.GetFeatureCount():
+            print("{}: number differs ({}x{})".format(
+                name, data[name], layer.GetFeatureCount()
+            ))
+        data.pop(name, None)
+
+    if data:
+        for key in data.keys():
+            print("{} not found in DB".format(key))
+    
+def main(vfk_dir, connstr):
+    data = scan_vfk_files(vfk_dir)
+    scan_db(connstr, data)
+    
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='Test VFK-MSSQL import')
+    parser.add_argument('--vfk',
+                        metavar='DIR',
+                        type=str,
+                        required=True,
+                        help='input VFK data directory')
+    parser.add_argument('--db',
+                        type=str,
+                        required=True,
+                        help='DB connection string')
+
+    args = parser.parse_args()
+
+    sys.exit(main(
+        args.vfk,
+        args.db
+    ))
+```
+
+Batch launcher (test_import.bat):
+
+```
+@echo off
+
+setlocal enabledelayedexpansion
+
+set connstr="MSSQL:database=kn;trusted_connection=yes;server=geo103\kartografiesql"
+set inputdir=.
+
+set PYTHONPATH=C:\OSGeo4W64\apps\gdal-dev\pymod\Lib\site-packages
+set PATH=C:\OSGeo4W64\apps\gdal-dev\bin;%PATH%
+set GDAL_DRIVER_PATH=C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
+set MSSQLSPATIAL_LIST_ALL_TABLES="YES"
+
+echo !time!
+C:\OSGeo4W64\bin\python.exe ./test_import.py --vfk %inputdir% --db %connstr%
+echo !time!
 ```
