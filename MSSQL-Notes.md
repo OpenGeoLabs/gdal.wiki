@@ -2,14 +2,14 @@
 
 1. Launch OSGeo4W installation
 2. Go to Advanced install
-3. Install "Commandline_Utilities" -> "gdal-dev"
-4. Install "Libs" -> "zstd" + "gdal-dev-mss" 
+3. Install "Commandline_Utilities" -> "gdal"
+4. Install "Libs" -> "zstd" + "gdal-mss" 
 5. Launch OSGeo4W Shell
 
-Note: Dev GDAL version (2.4.0) installed in C:\OSGeo4W64\apps\gdal-dev
+**Warning**: GDAL version 2.4 and higher is required
 
 ```
-C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo --version --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
+ogrinfo --version
 ```
 # Suppress geometry
 
@@ -20,7 +20,7 @@ C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo --version --config GDAL_DRIVER_PATH C:\OS
 Example:
 
 ```
-C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo Export_vse.vfk -oo SUPPRESS_GEOMETRY=YES --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
+ogrinfo Export_vse.vfk -oo SUPPRESS_GEOMETRY=YES --config OGR_VFK_DB_OVERWRITE YES 
 1: PAR (None)
 2: BUD (None)
 ...
@@ -29,7 +29,7 @@ C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo Export_vse.vfk -oo SUPPRESS_GEOMETRY=YES 
 vs.
 
 ```
-C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo Export_vse.vfk --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
+ogrinfo Export_vse.vfk --config OGR_VFK_DB_OVERWRITE YES 
 1: PAR (Polygon)
 2: BUD (Polygon)
 ```
@@ -43,7 +43,7 @@ C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo Export_vse.vfk --config OGR_VFK_DB_OVERWR
 Example:
 
 ```
-C:\OSGeo4W64\apps\gdal-dev\bin\ogrinfo Export_vse.vfk -oo FILE_FIELD=YES --config OGR_VFK_DB_OVERWRITE YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins SOBR -fid 1
+ogrinfo Export_vse.vfk -oo FILE_FIELD=YES --config OGR_VFK_DB_OVERWRITE YES SOBR -fid 1
 ...
 KODCHB_KOD: Integer (2.0)
 VFK_FILENAME: String (255.0)
@@ -76,7 +76,7 @@ for %%f in (*.vfk) do (
     )
 
     REM VFK->MSSQL
-    C:\OSGeo4W64\apps\gdal-dev\bin\ogr2ogr -f MSSQLSpatial !flag! -oo FILE_FIELD=YES -oo SUPPRESS_GEOMETRY=YES --config GDAL_DRIVER_PATH C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins --config OGR_VFK_DB_OVERWRITE YES --config MSSQLSPATIAL_LIST_ALL_TABLES YES --config MSSQLSPATIAL_USE_GEOMETRY_COLUMNS NO %connstr% %%f
+    ogr2ogr -f MSSQLSpatial !flag! -oo FILE_FIELD=YES -oo SUPPRESS_GEOMETRY=YES --config OGR_VFK_DB_OVERWRITE YES --config MSSQLSPATIAL_LIST_ALL_TABLES YES --config MSSQLSPATIAL_USE_GEOMETRY_COLUMNS NO %connstr% %%f
 
     echo !time!
     
@@ -86,7 +86,7 @@ for %%f in (*.vfk) do (
 
 # Unittest
 
-Requirement: Install "Libs" -> "gdal-dev-python"
+Requirement: Install "Libs" -> "gdal-python"
 
 Python script (test_import.py):
 
@@ -177,9 +177,8 @@ setlocal enabledelayedexpansion
 set connstr="MSSQL:database=kn;trusted_connection=yes;server=geo103\kartografiesql"
 set inputdir=.
 
-set PYTHONPATH=C:\OSGeo4W64\apps\gdal-dev\pymod\Lib\site-packages
-set PATH=C:\OSGeo4W64\apps\gdal-dev\bin;%PATH%
-set GDAL_DRIVER_PATH=C:\OSGeo4W64\apps\gdal-dev\bin\gdalplugins
+set PYTHONPATH=C:\OSGeo4W64\apps\Python27\Lib\site-packages
+set PATH=C:\OSGeo4W64\bin;%PATH%
 set MSSQLSPATIAL_LIST_ALL_TABLES="YES"
 
 echo !time!
